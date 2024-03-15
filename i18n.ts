@@ -1,13 +1,10 @@
-import { locales } from "./i18next.config";
-export { locales };
-import type { Locale } from "./i18next.config";
-import { use } from "i18next";
+export type Locale = "en-US" | "es-ES";
+
+import { type Resource, use } from "i18next";
 import { initReactI18next } from "react-i18next";
 
-import en from "./en";
-import es from "./es";
-
-const resources = {
+/**
+ const resources = {
   en: {
     translation: en,
   },
@@ -15,17 +12,9 @@ const resources = {
     translation: es,
   },
 };
-
-// Make sure the keys in resources match exactly the locales in the array
-const resourceLocales = Object.keys(resources);
-if (
-  locales.length !== resourceLocales.length ||
-  !locales.every((locale) => resourceLocales.includes(locale))
-) {
-  throw new Error("Mismatch between defined locales and available resources.");
-}
-
-export default (locale: Locale) =>
+*/
+import locales from '../../i18n';
+export default (locale: Locale, resources: Resource) =>
   use(initReactI18next).init({
     resources,
     lng: locale,
