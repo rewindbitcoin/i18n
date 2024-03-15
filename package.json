@@ -7,7 +7,7 @@
     "build": "tsc i18n.ts"
   },
   "bin": {
-    "i18n": "./cli.js"
+    "i18n-thunderden": "./cli.js"
   },
   "author": "Jose-Luis Landabaso",
   "devDependencies": {
