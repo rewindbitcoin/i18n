@@ -72,10 +72,10 @@ const compareKeys = async () => {
 
       // Find missing and undefined keys
       const missingKeys = definedKeys.filter(
-        (key) => !loadedKeys.includes(key)
+        (key) => !loadedKeys.includes(key),
       );
       const undefinedKeys = loadedKeys.filter(
-        (key) => !definedKeys.includes(key)
+        (key) => !definedKeys.includes(key),
       );
 
       if (undefinedKeys.length > 0) {
@@ -109,10 +109,51 @@ else
           console.log(`Deleted tmp file: ${filePath}`);
 
           const localesExportPath = path.join(i18nDirectory, "locales.js");
-          const content = `export const locales = ${JSON.stringify(locales)};`;
+          let content = `export const locales = ${JSON.stringify(locales)};`;
           fs.writeFileSync(localesExportPath, content, "utf8");
           console.log(
-            `locales.js file created with locales: ${locales.join(", ")}`
+            `init.ts file created with locales: ${locales.join(", ")}`,
+          );
+          fs.writeFileSync(localesInitPath, content, "utf8");
+          console.log(
+            `init.ts file created with locales: ${locales.join(", ")}`,
+          );
+          const localesInitPath = path.join(i18nDirectory, "init.ts");
+          content = `
+export const locales = ${JSON.stringify(locales)};
+export type Locale = "en-US" | "es-ES";
+import { Resource, use } from "i18next";
+import { initReactI18next } from "react-i18next";
+
+async function createResources() {
+  const resources: Resource = {};
+  for (const locale of locales) {
+    // Dynamically import the translation module for each locale
+    const translationModule = await import("./" + locale).then(
+      (m) => m.default
+    );
+    resources[locale] = { translation: translationModule };
+  }
+  return resources;
+}
+
+export async function initI18n(locale: Locale) {
+  const resources = await createResources();
+
+  use(initReactI18next).init({
+    resources,
+    lng: locale,
+    fallbackLng: "en", // Default locale
+
+    interpolation: {
+      escapeValue: false,
+    },
+  });
+}
+`;
+          fs.writeFileSync(localesInitPath, content, "utf8");
+          console.log(
+            `init.ts and locales.js files created with locales: ${locales.join(", ")}`,
           );
         }
       });
