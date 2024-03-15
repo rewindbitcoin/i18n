@@ -9,7 +9,7 @@ This will create the locales folder in ./i18n-locales
 
 Then put there your translations in .js format
 
-Then run again `npx i18n`, which will create an init.ts entry file and a locales.js file
+Then run again `npx i18n`, which will create an init.ts entry file and a locales.ts file
 with all the locales found which you can later on import.
 
 You can now import this as:

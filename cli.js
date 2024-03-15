@@ -108,7 +108,7 @@ else
           fs.unlinkSync(filePath);
           console.log(`Deleted tmp file: ${filePath}`);
 
-          const localesExportPath = path.join(i18nDirectory, "locales.js");
+          const localesExportPath = path.join(i18nDirectory, "locales.ts");
           let content = `export const locales = ${JSON.stringify(locales)};`;
           fs.writeFileSync(localesExportPath, content, "utf8");
           console.log(
@@ -153,7 +153,7 @@ export async function initI18n(locale: Locale) {
 `;
           fs.writeFileSync(localesInitPath, content, "utf8");
           console.log(
-            `init.ts and locales.js files created with locales: ${locales.join(", ")}`,
+            `init.ts and locales.ts files created with locales: ${locales.join(", ")}`,
           );
         }
       });
