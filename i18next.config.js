@@ -1,6 +1,8 @@
 import fs from "fs";
 import path from "path";
 
+const I18NDIR = "i18n-locales";
+
 // Function to read filenames in a directory and filter them by pattern synchronously
 function readLocaleFilenamesSync(directory) {
   try {
@@ -19,7 +21,15 @@ function readLocaleFilenamesSync(directory) {
 // Assuming this file is located at the root of your project
 // Adjust the path to your i18n directory accordingly
 const cwd = process.cwd();
-const i18nDirectory = path.join(cwd, "i18n-test");
+export const i18nDirectory = path.join(cwd, I18NDIR);
+if (!fs.existsSync(i18nDirectory)) {
+  // Recursive option ensures that all directories are created along the path if they don't exist
+  fs.mkdirSync(i18nDirectory, { recursive: true });
+  console.log(`Directory ${i18nDirectory} was created.`);
+  console.log(
+    `Now you need to add [LOCALE].js files there with translations and run this command again.`
+  );
+}
 
 // Use the synchronous function to set locales
 const locales = readLocaleFilenamesSync(i18nDirectory);
@@ -36,8 +46,11 @@ export default {
   locales,
   //relative to process.cwd()
   //output: "i18n/$LOCALE.keys.json",
-  output: path.join(process.cwd(), "i18n-test", "$LOCALE.keys.json"),
+  output: path.join(process.cwd(), I18NDIR, "$LOCALE.keys.json"),
   //relative to this file
   //input: "../**/*.{ts,tsx}",
-  input: path.join(process.cwd(), "**", "*.{ts,tsx}"),
+  input: [
+    path.join(process.cwd(), "**", "*.{ts,tsx}"),
+    "!" + path.join(process.cwd(), "node_modules", "**"),
+  ],
 };

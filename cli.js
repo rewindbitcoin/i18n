@@ -1,10 +1,18 @@
 #!/usr/bin/env node
-const path = require("path");
+import path from "path";
+import fs from "fs";
 
-const { spawn } = require("child_process");
+import { spawn } from "child_process";
+import { dirname } from "path";
+import { fileURLToPath } from "url";
+import { i18nDirectory, locales } from "./i18next.config.js";
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = dirname(__filename);
 
-function runI18nextParserAsync() {
-  const configPath = path.join(__dirname, "i18next.config.ts");
+async function runI18nextParserAsync() {
+  const configPath = path.join(__dirname, "i18next.config.js");
+  const config = await import(configPath);
+  console.log({ config });
 
   return new Promise((resolve, reject) => {
     const process = spawn("npx", ["i18next", "-c", `${configPath}`]);
@@ -28,12 +36,87 @@ function runI18nextParserAsync() {
   });
 }
 
+const importLocaleData = async (locale) => {
+  const module = await import(path.join(i18nDirectory, `${locale}.js`));
+  return module.default;
+};
+
+// Helper function to recursively collect keys from an object (including nested keys)
+const collectKeys = (obj, prefix = "") => {
+  return Object.keys(obj).reduce((res, key) => {
+    const value = obj[key];
+    const fullPath = `${prefix}${key}`;
+    if (typeof value === "object" && value !== null) {
+      // TypeScript needs assurance that value is not an array or null
+      res = res.concat(collectKeys(value, `${fullPath}.`));
+    } else {
+      res.push(fullPath);
+    }
+    return res;
+  }, []);
+};
+
+// Function to load JSON files and compare keys
+const compareKeys = async () => {
+  for (const locale of locales) {
+    const filePath = path.join(i18nDirectory, `${locale}.keys.json`);
+    try {
+      const fileContents = fs.readFileSync(filePath, "utf8");
+      const data = JSON.parse(fileContents);
+
+      // Collect keys from the loaded JSON file
+      const loadedKeys = collectKeys(data);
+
+      const localeData = await importLocaleData(locale);
+      const definedKeys = collectKeys(localeData);
+
+      // Find missing and undefined keys
+      const missingKeys = definedKeys.filter(
+        (key) => !loadedKeys.includes(key)
+      );
+      const undefinedKeys = loadedKeys.filter(
+        (key) => !definedKeys.includes(key)
+      );
+
+      if (undefinedKeys.length > 0) {
+        console.log(`Needs translation for ${locale}:`, undefinedKeys);
+      }
+      if (missingKeys.length > 0) {
+        console.log(`Translation not used for ${locale}:`, missingKeys);
+      }
+    } catch (error) {
+      console.error(`Error reading or parsing ${filePath}:`, error);
+    }
+  }
+};
+
+// Check if the directory exists, create it if it doesn't
+
+if (!locales || locales.length === 0) {
+  console.error(`There are no [LOCALE].js files in ${i18nDirectory}`);
+}
 // Using the async function
-runI18nextParserAsync()
-  .then(() => {
-    console.log("i18next-parser completed successfully.");
-    // Continue with your logic here
-  })
-  .catch((error) => {
-    console.error("i18next-parser failed:", error);
-  });
+else
+  runI18nextParserAsync()
+    .then(() => {
+      console.log("i18next-parser completed successfully.");
+      compareKeys().then(() => {
+        //TODO now for each locale in locales unlink all files in i18nDirectory that end as any of the locale.keys.json
+
+        for (const locale of locales) {
+          const filePath = path.join(i18nDirectory, `${locale}.keys.json`);
+          fs.unlinkSync(filePath);
+          console.log(`Deleted tmp file: ${filePath}`);
+
+          const localesExportPath = path.join(i18nDirectory, "locales.js");
+          const content = `export const locales = ${JSON.stringify(locales)};`;
+          fs.writeFileSync(localesExportPath, content, "utf8");
+          console.log(
+            `locales.js file created with locales: ${locales.join(", ")}`
+          );
+        }
+      });
+    })
+    .catch((error) => {
+      console.error("i18next-parser failed:", error);
+    });
