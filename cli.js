@@ -114,11 +114,11 @@ else
           console.log(
             `init.ts file created with locales: ${locales.join(", ")}`,
           );
+          const localesInitPath = path.join(i18nDirectory, "init.ts");
           fs.writeFileSync(localesInitPath, content, "utf8");
           console.log(
             `init.ts file created with locales: ${locales.join(", ")}`,
           );
-          const localesInitPath = path.join(i18nDirectory, "init.ts");
           content = `
 export const locales = ${JSON.stringify(locales)};
 export type Locale = "en-US" | "es-ES";
