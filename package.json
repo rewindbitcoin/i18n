@@ -1,0 +1,8 @@
+{
+  "name": "@thunderdenlabs/i18n",
+  "version": "1.0.0",
+  "description": "Shared i18n tools for ThunderDen App and Services",
+  "scripts": {
+  },
+  "author": "Jose-Luis Landabaso"
+}
