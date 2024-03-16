@@ -4,7 +4,7 @@
   "description": "Shared i18n tools for ThunderDen App and Services",
   "type": "module",
   "bin": {
-    "i18n-thunderden": "./cli.mjs"
+    "i18n-thunderden": "./cli.js"
   },
   "author": "Jose-Luis Landabaso",
   "devDependencies": {
