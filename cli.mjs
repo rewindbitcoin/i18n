@@ -22,9 +22,9 @@ process.env.SRC_DIRECTORY = srcDirectory;
 
 //I use the import in function-form so that the process.env directive above
 //is set before executing the import
-import("./i18next.config.js").then(({ i18nDirectory, locales }) => {
+import("./i18next.config.mjs").then(({ i18nDirectory, locales }) => {
   async function runI18nextParserAsync() {
-    const configPath = path.join(__dirname, "i18next.config.js");
+    const configPath = path.join(__dirname, "i18next.config.mjs");
     const config = await import(configPath);
     console.log({ config });
 
@@ -53,8 +53,22 @@ import("./i18next.config.js").then(({ i18nDirectory, locales }) => {
   }
 
   const importLocaleData = async (locale) => {
-    const module = await import(path.join(i18nDirectory, `${locale}.js`));
-    return module.default;
+    //We copy the .js to .mjs in case the project that has the .js file
+    //does not use module type in package.json (as in expo)
+    const jsFilePath = path.join(i18nDirectory, `${locale}.js`);
+    const mjsFilePath = path.join(i18nDirectory, `${locale}.mjs`);
+
+    // Copy the .js file to a .mjs file
+    fs.copyFileSync(jsFilePath, mjsFilePath);
+
+    try {
+      // Dynamically import the .mjs file
+      const module = await import(mjsFilePath);
+      return module.default;
+    } finally {
+      // Ensure the .mjs file is deleted after import
+      fs.unlinkSync(mjsFilePath);
+    }
   };
 
   // Helper function to recursively collect keys from an object (including nested keys)
