@@ -2,12 +2,11 @@
   "name": "@thunderdenlab/i18n",
   "version": "1.0.0",
   "description": "Shared i18n tools for ThunderDen App and Services",
-  "type": "module",
   "scripts": {
     "build": "tsc i18n.ts"
   },
   "bin": {
-    "i18n-thunderden": "./cli.js"
+    "i18n-thunderden": "./cli.mjs"
   },
   "author": "Jose-Luis Landabaso",
   "devDependencies": {
