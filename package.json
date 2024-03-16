@@ -2,9 +2,7 @@
   "name": "@thunderdenlab/i18n",
   "version": "1.0.0",
   "description": "Shared i18n tools for ThunderDen App and Services",
-  "scripts": {
-    "build": "tsc i18n.ts"
-  },
+  "type": "module",
   "bin": {
     "i18n-thunderden": "./cli.mjs"
   },
