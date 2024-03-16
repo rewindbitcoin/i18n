@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-const I18NDIR = "i18n-locales";
+const I18N_DIRECTORY = "i18n-locales";
 
 // Function to read filenames in a directory and filter them by pattern synchronously
 function readLocaleFilenamesSync(directory) {
@@ -20,8 +20,8 @@ function readLocaleFilenamesSync(directory) {
 
 // Assuming this file is located at the root of your project
 // Adjust the path to your i18n directory accordingly
-const srcDirectory = path.join(process.cwd(), process.env.srcDirectory || "");
-export const i18nDirectory = path.join(srcDirectory, I18NDIR);
+const srcDirectory = path.join(process.cwd(), process.env.SRC_DIRECTORY || "");
+export const i18nDirectory = path.join(srcDirectory, I18N_DIRECTORY);
 if (!fs.existsSync(i18nDirectory)) {
   // Recursive option ensures that all directories are created along the path if they don't exist
   fs.mkdirSync(i18nDirectory, { recursive: true });
@@ -44,11 +44,9 @@ export default {
     tsx: ["JsxLexer"],
   },
   locales,
-  //relative to process.cwd()
-  //output: "i18n/$LOCALE.keys.json",
-  output: path.join(srcDirectory, I18NDIR, "$LOCALE.keys.json"),
-  //relative to this file
-  //input: "../**/*.{ts,tsx}",
+  //relative to process.cwd() - or better use absolute paths
+  output: path.join(srcDirectory, I18N_DIRECTORY, "$LOCALE.keys.json"),
+  //relative to this file - or better use absolute paths
   input: [
     path.join(srcDirectory, "**", "*.{ts,tsx}"),
     "!" + path.join(srcDirectory, "node_modules", "**"),
