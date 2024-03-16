@@ -135,7 +135,7 @@ import { initReactI18next } from "react-i18next";
 ${locales.map((locale) => "import " + locale + ' from "./' + locale + '";').join("\n")}
 
 const resources = {
-${locales.map((locale) => "  " + locale + ": { translation: " + locale + "  }").join(",\n")}
+${locales.map((locale) => "  " + locale + ": { translation: " + locale + " }").join(",\n")}
 };
 
 export async function initI18n(locale: Locale) {
