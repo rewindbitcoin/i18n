@@ -142,7 +142,7 @@ import("./i18next.config.mjs").then(({ i18nDirectory, locales }) => {
 //More info: @thunderdenlab/i18n README.md
 
 export const locales = [${locales.map((locale) => `'${locale}'`).join(", ")}];
-export type Locale = "en-US" | "es-ES";
+export type Locale = "en-US" | "es-ES" | "es" | "en";
 import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
@@ -154,7 +154,7 @@ ${locales.map((locale) => "  " + locale + ": { translation: " + locale + " }").j
 
 i18n.use(initReactI18next).init({
   resources,
-  fallbackLng: "en", // Default locale
+  fallbackLng: "en", // Default language
 
   interpolation: {
     escapeValue: false,
@@ -164,7 +164,7 @@ i18n.use(initReactI18next).init({
 export const i18nInstances = locales.map((locale) =>
   i18n.cloneInstance({ lng: locale }),
 );
-export async function initI18n(locale) {
+export async function initI18n(locale: Locale) {
   await i18n.changeLanguage(locale);
 }
 
