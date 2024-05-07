@@ -143,7 +143,7 @@ import("./i18next.config.mjs").then(({ i18nDirectory, locales }) => {
 
 export const locales = [${locales.map((locale) => `'${locale}'`).join(", ")}];
 export type Locale = "en-US" | "es-ES" | "es" | "en";
-import i18n from "i18next";
+import i18n, { i18n as I18nInstance } from "i18next";
 import { initReactI18next } from "react-i18next";
 
 ${locales.map((locale) => "import " + locale + ' from "./' + locale + '";').join("\n")}
@@ -161,9 +161,14 @@ i18n.use(initReactI18next).init({
   },
 });
 
-export const i18nInstances = locales.map((locale) =>
-  i18n.cloneInstance({ lng: locale }),
+export const i18nInstances: Record<Locale, I18nInstance> = locales.reduce(
+  (acc, locale) => {
+    acc[locale as Locale] = i18n.cloneInstance({ lng: locale }); // Asserting locale as Locale
+    return acc;
+  },
+  {} as Record<Locale, I18nInstance>
 );
+
 export async function initI18n(locale: Locale) {
   await i18n.changeLanguage(locale);
 }
