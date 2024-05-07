@@ -141,9 +141,9 @@ import("./i18next.config.mjs").then(({ i18nDirectory, locales }) => {
 //DO NOT EDIT it. Usage: npx i18n-thunderden [src] #to re-generate it.
 //More info: @thunderdenlab/i18n README.md
 
-export const locales = [${locales.map(locale => `'${locale}'`).join(", ")}];
+export const locales = [${locales.map((locale) => `'${locale}'`).join(", ")}];
 export type Locale = "en-US" | "es-ES";
-import { use } from "i18next";
+import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 ${locales.map((locale) => "import " + locale + ' from "./' + locale + '";').join("\n")}
@@ -152,17 +152,23 @@ const resources = {
 ${locales.map((locale) => "  " + locale + ": { translation: " + locale + " }").join(",\n")}
 };
 
-export async function initI18n(locale: Locale) {
-  use(initReactI18next).init({
-    resources,
-    lng: locale,
-    fallbackLng: "en", // Default locale
+i18n.use(initReactI18next).init({
+  resources,
+  fallbackLng: "en", // Default locale
 
-    interpolation: {
-      escapeValue: false,
-    },
-  });
+  interpolation: {
+    escapeValue: false,
+  },
+});
+
+export const i18nInstances = locales.map((locale) =>
+  i18n.cloneInstance({ lng: locale }),
+);
+export async function initI18n(locale) {
+  await i18n.changeLanguage(locale);
 }
+
+export { i18n };
 `;
           const localesInitPath = path.join(i18nDirectory, "init.ts");
           fs.writeFileSync(localesInitPath, content, "utf8");
