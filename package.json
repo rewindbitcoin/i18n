@@ -1,6 +1,6 @@
 {
   "name": "@thunderdenlab/i18n",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Shared i18n tools for ThunderDen App and Services",
   "bin": {
     "i18n-thunderden": "./cli.mjs"
