@@ -141,7 +141,7 @@ import("./i18next.config.mjs").then(({ i18nDirectory, locales }) => {
 //DO NOT EDIT it. Usage: npx i18n-thunderden [src] #to re-generate it.
 //More info: @thunderdenlab/i18n README.md
 
-export const locales = [${locales.join(", ")}];
+export const locales = [${locales.map(locale => `'${locale}'`).join(", ")}];
 export type Locale = "en-US" | "es-ES";
 import { use } from "i18next";
 import { initReactI18next } from "react-i18next";
