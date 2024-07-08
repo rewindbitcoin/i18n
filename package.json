@@ -1,9 +1,9 @@
 {
   "name": "@rewindbitcoin/i18n",
-  "version": "1.0.1",
-  "description": "Shared i18n tools for ThunderDen App and Services",
+  "version": "1.0.2",
+  "description": "Shared i18n tools for Rewind Bitcoin",
   "bin": {
-    "i18n-thunderden": "./cli.mjs"
+    "@rewindbitcoin/i18n": "./cli.mjs"
   },
   "author": "Jose-Luis Landabaso",
   "devDependencies": {
