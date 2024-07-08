@@ -7,7 +7,7 @@ This package provides a simple way to manage your i18n (internationalization) fi
 To get started, install the necessary packages using npm:
 
 ```bash
-npm install thunderlab/i18n i18next react-i18next
+npm install thunderdenlab/i18n i18next react-i18next
 ```
 
 ## Basic Usage

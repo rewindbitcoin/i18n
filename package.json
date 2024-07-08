@@ -1,5 +1,5 @@
 {
-  "name": "@thunderdenlab/i18n",
+  "name": "@rewindbitcoin/i18n",
   "version": "1.0.1",
   "description": "Shared i18n tools for ThunderDen App and Services",
   "bin": {
