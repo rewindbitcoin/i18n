@@ -3,7 +3,7 @@
   "version": "1.0.2",
   "description": "Shared i18n tools for Rewind Bitcoin",
   "bin": {
-    "@rewindbitcoin/i18n": "./cli.mjs"
+    "i18n_rewbtc": "./cli.mjs"
   },
   "author": "Jose-Luis Landabaso",
   "devDependencies": {
