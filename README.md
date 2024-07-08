@@ -7,7 +7,7 @@ This package provides a simple way to manage your i18n (internationalization) fi
 To get started, install the necessary packages using npm:
 
 ```bash
-npm install thunderdenlab/i18n i18next react-i18next
+npm install rewindbitcoin/i18n i18next react-i18next
 ```
 
 ## Basic Usage
@@ -15,7 +15,7 @@ npm install thunderdenlab/i18n i18next react-i18next
 First, generate the initial locales folder and template files:
 
 ```bash
-npx i18n-thunderden
+npx i18n_rewbtc
 ```
 
 This command creates the `./i18n-locales` directory in your project root. Place your translation files in this directory, using the `.js` format for each locale (e.g., `en.js`, `es.js`).
@@ -23,7 +23,7 @@ This command creates the `./i18n-locales` directory in your project root. Place 
 After adding your translation files, run the command again to generate the `init.ts` and `locales.ts` files:
 
 ```bash
-npx i18n-thunderden
+npx i18n_rewbtc
 ```
 
 These files are created in the `./i18n-locales` directory. `init.ts` serves as the entry point for initializing `i18next` with your translations, and `locales.ts` exports an array of all locales you've provided.
@@ -42,7 +42,7 @@ await initReactI18next('en'); // Initialize i18next with the 'en' locale
 If your project structure includes a specific source directory for your translation files, you can specify this directory as an argument to the command:
 
 ```bash
-npx i18n-thunderden srcDirectory
+npx i18n_rewbtc srcDirectory
 ```
 
 Replace `srcDirectory` with the path to your source directory, relative to the current working directory. This argument allows the tool to correctly locate your translation files if they are not in the project root.

@@ -1,6 +1,6 @@
 {
   "name": "@rewindbitcoin/i18n",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Shared i18n tools for Rewind Bitcoin",
   "bin": {
     "i18n_rewbtc": "./cli.mjs"
